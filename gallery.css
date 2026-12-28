@@ -249,3 +249,66 @@ main{max-width:1560px;padding-inline:var(--helix-gutter)}
   .atlas-sections{gap:2px 12px}
   .atlas-sections>a,.atlas-menu summary{font-size:13px}
 }
+
+/* Cuaderno de expedición */
+body{--bg:#091d21;--panel:#102d32;--line:#315156;--bone:#fff7e7;--muted:#bdcfcd;--amber:#ffbf54;background:var(--bg)}
+body main#inicio{max-width:1344px;padding:0 40px;margin:auto}
+#inicio .atlas-hero{position:relative;isolation:isolate;display:flex;align-items:center;background:#031316;padding:clamp(32px,5vw,80px);margin:34px 0 0;border-radius:20px;overflow:hidden;min-height:450px}
+#inicio .atlas-hero-art{position:absolute;inset:0;margin:0;z-index:-2;border:0;background:none}
+#inicio .atlas-hero-art img{width:100%;height:100%;object-fit:cover;object-position:60% 48%}
+#inicio .atlas-hero-art:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#03161afb 3%,#03161ad6 32%,#03161a00 86%),linear-gradient(0deg,#03161adb,transparent 34%)}
+#inicio .atlas-hero-art figcaption{position:absolute;right:22px;bottom:14px;z-index:1;background:none;border:none;color:#f3fff7;font-size:13px;padding:0}
+#inicio .atlas-hero-copy{padding:0;max-width:520px}
+#inicio .atlas-hero h1{font-size:clamp(58px,7.2vw,102px);line-height:.98;letter-spacing:-.02em;margin:12px 0 22px}
+#inicio .atlas-hero h1 em{display:inline;color:#87e7d5}
+#inicio .intro{color:#e1efea;max-width:435px;font-size:18px}
+#inicio .atlas-sections{display:flex;flex-wrap:wrap;gap:6px 26px;padding:15px 0}
+#inicio .atlas-sections a{padding:8px 0;color:var(--bone);font-weight:650}
+#inicio .atlas-sections a:hover{color:var(--amber)}
+#inicio #expedicion{padding:40px 0}
+#expedicion .section-head{align-items:center;margin-bottom:22px}
+#expedicion h2{margin:0}
+.survey{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.survey a{border-radius:14px;overflow:hidden;background:#102e34;border:1px solid #345457;color:#fff5da}
+.survey a:hover{border-color:#ffbf54;text-decoration:none}
+.survey img{display:block;width:100%;aspect-ratio:1.85;object-fit:cover}
+.survey span{display:block;padding:13px 20px;font:700 24px var(--helix-display)}
+@media(max-width:960px){.survey{grid-template-columns:repeat(2,minmax(0,1fr))}#inicio .atlas-hero-art figcaption{font-size:12px}}
+@media(max-width:720px){
+body main#inicio{padding:0 16px}
+#inicio .atlas-hero{padding:155px 18px 48px;margin-top:16px;align-items:end}
+#inicio .atlas-hero-art:after{background:linear-gradient(transparent,#03161aee 46%,#03161a)}
+#inicio .atlas-hero-art img{height:55%;object-position:60% 50%}
+#inicio .atlas-hero h1{font-size:clamp(44px,11vw,64px)}
+#inicio .atlas-hero-art figcaption{left:18px}
+#inicio .intro{font-size:16px}
+#inicio .atlas-sections{gap:0 15px}
+.survey{gap:12px}
+.survey span{font-size:20px;padding:12px}
+}
+@media(max-width:510px){.survey{grid-template-columns:1fr}}
+#visor{background:#0a2126;color:#fff7e7;border:1px solid #4d7374;padding:14px;border-radius:18px;max-width:94vw;max-height:96dvh;width:960px}
+#visor::backdrop{background:#010c10de;backdrop-filter:blur(5px)}
+#visor div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#visor img{display:block;margin:12px auto;max-height:calc(92dvh - 150px);max-width:100%;object-fit:contain}
+#visor button{width:44px;height:44px;flex:none;background:#174248;color:#fff;border:1px solid #54817f;border-radius:10px;cursor:pointer;font-size:24px}
+#visor button:hover{background:#29646b}
+html:has(#visor[open]){overflow:hidden}
+#vistas .native-captures img{width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(min-width:721px){#inicio .atlas-hero-art img{width:78%;margin-left:auto;display:block}#inicio .atlas-hero-art:after{background:linear-gradient(90deg,#03161a 22%,#03161ae3 33%,transparent 66%),linear-gradient(0deg,#03161ac9,transparent 30%)}}
+.map-modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}
+.map-modes button,#zoom{border:1px solid #51716b;border-radius:8px;padding:0 16px;background:#102d32;color:#e0efea;min-height:44px;font:600 15px var(--helix-sans);cursor:pointer}
+.map-modes [aria-pressed=true],#zoom:hover{background:#81e4cb;color:#081f21}
+.map-key label[hidden],.map-key optgroup[hidden]{display:none}
+.map-key{min-width:0}
+.map-key select{min-width:0;max-width:100%}
+#legend{margin-top:22px}
+#parcelas.inactive{opacity:.32;pointer-events:none}
+.site-pin{cursor:pointer}
+.site-pin:is(:hover,:focus-visible,[aria-pressed=true]) .pin{stroke:#fff4cb;fill:#ffbe53;stroke-width:20}
+.map .plot text{font-size:88px;transform:translateY(14px)}
+.map-layout{align-items:center}
+.map-key #plot-detail{min-height:135px}
+@media(max-width:520px){.map-modes{gap:4px}.map-modes button{padding:0 7px;font-size:13px;flex:1;white-space:nowrap}.map-key{padding:16px}.map-key #plot-detail{min-height:0}}
+
+#descubrimientos .section-head p a { text-decoration: underline; text-underline-offset: .2em; }
