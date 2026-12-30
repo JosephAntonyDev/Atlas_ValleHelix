@@ -1,15 +1,36 @@
 # Atlas de Valle Helix
 
-En el [cuaderno de expedición](index.html#expedicion) puedes abrir nueve vistas de diseño S3B, recorrerlas con las flechas y volver con Escape. El mapa interactivo y las capturas históricas conservan su propia sección.
+Un recorrido de 17 paradas por el valle de **Fósiles a Medianoche**, un juego de Roblox en desarrollo. Baja por la página y el rover avanza por el mapa hasta el lugar que estás leyendo.
 
-Mapa y galería de **Fósiles a Medianoche**. Consulta las veinte parcelas, el acceso al búnker y los renders de Coahuilaceratops.
+Abre [index.html](index.html) en un navegador. No necesita instalación ni servidor.
 
-Abre index.html en un navegador. En **Territorio**, alterna entre 13 destinos del valle, 20 parcelas y 4 ubicaciones en diseño. Elige un punto en el mapa o en el selector y pulsa «Acercar punto». Las posiciones de destinos y parcelas corresponden al mundo guardado. El trazado es esquemático y las cuatro propuestas pueden cambiar. El plano anterior queda como referencia histórica.
+- **Mapa:** el relieve, las carreteras y las posiciones son los del juego. La línea une las paradas y no sigue las carreteras. Pulsa un punto para ir a esa parada.
+- **Fotos:** pulsa una para ampliarla. Pasa a la siguiente con las flechas y cierra con Escape.
+- **Modo día y noche:** cambia el mapa entero con la luna de arriba.
 
-La prueba privada v95 incluye el huevo fosilizado, la reconstrucción del Coahuilaceratops, el cuidado de ambos ejemplares y las reacciones diurnas. El Libro permite filtrar por grupo y la Mochila distingue cada pieza por su silueta. La prueba de Roblox requiere acceso a la experiencia privada.
+Las capturas son de la versión 110, en prueba privada.
 
-[Guía de jugadores](https://github.com/JosephAntonyDev/Wiki_ValleHelix) · [Experiencia en Roblox](https://www.roblox.com/games/107399698941029)
+## Cómo editarlo
 
-Barlow Condensed, de Jeremy Tribby, se incluye con su licencia OFL-1.1. Los renders y la marca pertenecen al proyecto.
+`index.html` y `estilo.css` se generan. Edita `contenido/` y ejecuta:
 
-[Resultados de Lighthouse en móvil y escritorio](AUDITORIA.md)
+```
+node scripts/build.mjs
+```
+
+| Archivo | Contenido |
+|---|---|
+| `contenido/recorrido.mjs` | Las paradas, en orden, con sus textos y coordenadas |
+| `contenido/marca.css` | Colores, letras y botones. Es la misma hoja en la Wiki, el Atlas y el Laboratorio |
+| `contenido/atlas.css` | Diseño propio del Atlas |
+| `atlas.js` | Tema, recorrido y visor de fotos. Se edita directamente |
+
+`assets/img` y `assets/marca` son las imágenes y letras en uso. `assets/field`, `assets/exports` y `assets/previews` conservan los renders y el plano de la web anterior.
+
+La [Wiki](https://github.com/JosephAntonyDev/Wiki_ValleHelix) explica cómo se juega. Los enlaces entre ambas webs son relativos: las dos carpetas deben estar una junto a la otra.
+
+## Licencias
+
+Barlow Condensed, de Jeremy Tribby, se incluye con su [licencia OFL 1.1](assets/marca/BARLOW-OFL.txt). Helix Campo es un recorte renombrado de Source Sans Pro, de Adobe, con su [licencia OFL 1.1](assets/marca/HELIX-CAMPO-OFL.txt). Las imágenes y la marca pertenecen al proyecto. Roblox no participa en este atlas ni lo patrocina.
+
+[Mediciones de rendimiento y accesibilidad](AUDITORIA.md)
